@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Last Lotus</title>
-  <meta name="description" content="The Last Lotus — เกมอินดี้ 3D Voxel Stealth สำหรับ Windows ออฟไลน์ 100% พัฒนาโดย bank" />
+  <title>The Last Lotus — Official Windows Download</title>
+  <meta name="description" content="The Last Lotus — เกมอินดี้ 3D Voxel Stealth สำหรับ Windows 10/11 (64-bit) ออฟไลน์ 100% ผ่านผลตรวจ VirusTotal 0/60 พัฒนาโดย bank" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Last Lotus — Official Indie Game Release" />
+  <meta property="og:description" content="ลอบเร้นผ่านบึงศาลเจ้าโบราณในโลก 3D Voxel เพื่อคืนดอกบัวแสงจันทร์สู่แท่นบูชา • ดาวน์โหลดฟรีสำหรับ Windows (.msi) ผ่านผลตรวจ VirusTotal 0/60" />
 
   <!-- Custom Minimal Geometric Voxel Lotus Favicon (Data URI SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d2428'/%3E%3Cstop offset='100%25' stop-color='%23071116'/%3E%3C/linearGradient%3E%3ClinearGradient id='petal' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd3e2'/%3E%3Cstop offset='100%25' stop-color='%23e87aa4'/%3E%3C/linearGradient%3E%3ClinearGradient id='core' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff1b8'/%3E%3Cstop offset='100%25' stop-color='%23f5b942'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23bg)' stroke='%234fd1a5' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpolygon points='32,12 40,28 32,42 24,28' fill='url(%23petal)'/%3E%3Cpolygon points='23,22 12,32 24,42 28,34' fill='%23f29cb9' opacity='0.88'/%3E%3Cpolygon points='41,22 52,32 40,42 36,34' fill='%23f29cb9' opacity='0.88'/%3E%3Cpolygon points='18,45 46,45 40,51 24,51' fill='%233eb489' opacity='0.9'/%3E%3Crect x='28' y='26' width='8' height='8' rx='1.5' transform='rotate(45 32 30)' fill='url(%23core)'/%3E%3C/svg%3E" />
@@ -41,11 +47,11 @@
     };
   </script>
 
-  <!-- Three.js r160 ES Modules Importmap -->
+  <!-- Three.js r160 ES Modules Importmap (jsDelivr CDN) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
       }
     }
   </script>
@@ -64,7 +70,6 @@
       padding: 0;
     }
 
-    /* Full-viewport fixed 3D WebGL canvas */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -83,9 +88,8 @@
       cursor: grabbing;
     }
 
-    /* Refined glassmorphism panels */
     .glass-panel {
-      background: rgba(8, 19, 25, 0.68);
+      background: rgba(8, 19, 25, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.085);
@@ -93,18 +97,16 @@
     }
 
     .glass-subtle {
-      background: rgba(7, 17, 22, 0.52);
+      background: rgba(7, 17, 22, 0.54);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.075);
     }
 
-    /* Hero left readability scrim without obscuring the right-side 3D stage */
     .hero-scrim {
       background: radial-gradient(ellipse 85% 75% at 22% 48%, rgba(7, 17, 22, 0.78) 0%, rgba(7, 17, 22, 0.44) 55%, rgba(7, 17, 22, 0.0) 100%);
     }
 
-    /* Stylized Display Title */
     .title-lotus {
       background: linear-gradient(180deg, #fffdf7 0%, #f6e2b8 54%, #f4a9c3 100%);
       -webkit-background-clip: text;
@@ -113,7 +115,6 @@
       filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.65));
     }
 
-    /* Inspect 3D mode smooth UI fade */
     .ui-chrome {
       transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -123,7 +124,6 @@
       transform: translateY(10px);
     }
 
-    /* Floating hover pill near Red Panda */
     #panda-hover-pill {
       position: fixed;
       z-index: 30;
@@ -132,7 +132,6 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
     }
@@ -167,7 +166,7 @@
   </div>
 
   <!-- Sticky Minimal Glass Navbar -->
-  <header class="ui-chrome fixed top-[2px] left-0 right-0 z-40 border-b border-white/[0.07] bg-[#071116]/70 backdrop-blur-xl">
+  <header class="ui-chrome fixed top-[2px] left-0 right-0 z-40 border-b border-white/[0.07] bg-[#071116]/75 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Left: Custom Minimal SVG Logo + Brand -->
       <a href="#overview" class="flex items-center gap-3 group focus:outline-none">
@@ -213,9 +212,9 @@
 
       <!-- Right: Version Pill + Primary CTA + Mobile Menu Button -->
       <div class="flex items-center gap-2.5">
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] font-mono text-[11px] text-slate-300">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-jade/25 bg-jade/10 font-mono text-[11px] text-jade">
           <span class="w-1.5 h-1.5 rounded-full bg-jade"></span>
-          v0.1.0
+          v0.1.0 • 0/60 Clean
         </span>
         <a href="#download" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-lantern to-amber-300 text-[#081217] font-semibold text-xs sm:text-[13px] shadow-lg shadow-lantern/20 hover:brightness-105 active:scale-[0.98] transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
@@ -227,7 +226,7 @@
       </div>
     </div>
 
-    <!-- Breadcrumb Bar (Directly below Navbar) -->
+    <!-- Breadcrumb Bar -->
     <div class="border-t border-white/[0.06] bg-[#060f14]/65">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] font-tech tracking-wide text-slate-400">
         <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap">
@@ -249,7 +248,7 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#071116]/95 backdrop-blur-2xl px-4 py-4 space-y-1.5">
       <a href="#overview" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">01 · หน้าแรก (Overview)</a>
       <a href="#concept" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">02 · เรื่องย่อ (Story &amp; Concept)</a>
-      <a href="#download" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">03 · ดาวน์โหลด (Download)</a>
+      <a href="#download" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">03 · ดาวน์โหลด (.msi)</a>
       <a href="#security" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">04 · ความปลอดภัย (Security)</a>
       <a href="#specs" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]">05 · ข้อมูลระบบ (System Specs)</a>
     </div>
@@ -266,7 +265,7 @@
       <span class="spy-dot font-mono text-[10px] px-2 py-1 rounded-full border border-white/15 bg-[#071116]/75 text-slate-400 transition-all">02</span>
     </a>
     <a href="#download" data-spy="download" class="spy-item group flex items-center gap-2.5 py-1">
-      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-tech tracking-wider text-slate-300 bg-[#071116]/80 px-2.5 py-1 rounded-lg border border-white/10">Download</span>
+      <span class="spy-label opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-tech tracking-wider text-slate-300 bg-[#071116]/80 px-2.5 py-1 rounded-lg border border-white/10">Download (.msi)</span>
       <span class="spy-dot font-mono text-[10px] px-2 py-1 rounded-full border border-white/15 bg-[#071116]/75 text-slate-400 transition-all">03</span>
     </a>
     <a href="#security" data-spy="security" class="spy-item group flex items-center gap-2.5 py-1">
@@ -279,7 +278,7 @@
     </a>
   </aside>
 
-  <!-- Floating Minimal 3D Stage Bar (Always Accessible, Bottom-Right) -->
+  <!-- Floating Minimal 3D Stage Bar -->
   <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-wrap items-center justify-end gap-2">
     <div class="glass-panel rounded-2xl p-1.5 flex items-center gap-1 text-[11px] font-tech">
       <span class="hidden sm:inline-block px-2 text-slate-400 uppercase tracking-wider text-[10px]">Pose</span>
@@ -295,7 +294,7 @@
     </div>
   </div>
 
-  <!-- Inspect 3D Helper Hint (Visible only in Inspect Mode) -->
+  <!-- Inspect 3D Helper Hint -->
   <div id="inspect-hint" class="fixed top-5 left-1/2 -translate-x-1/2 z-40 opacity-0 pointer-events-none transition-opacity duration-300">
     <div class="glass-panel px-4 py-2 rounded-full text-xs text-slate-200 flex items-center gap-2.5 border border-jade/30">
       <span class="w-2 h-2 rounded-full bg-jade animate-pulse"></span>
@@ -310,24 +309,19 @@
     <!-- SECTION 01: HERO (#overview)                              -->
     <!-- ========================================================= -->
     <section id="overview" data-section="overview" class="relative min-h-[calc(100vh-6rem)] flex items-center">
-      <!-- Soft radial scrim on left for effortless reading while leaving right 3D stage open -->
       <div class="hero-scrim absolute inset-0 pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Left Column: Title, Hook, CTAs, Real Trust Strip -->
         <div class="lg:col-span-6 xl:col-span-6 max-w-xl">
-          <!-- Eyebrow Pill -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-subtle text-[11px] font-tech tracking-[0.16em] text-amber-100/90 uppercase mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-lantern"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-jade"></span>
             <span>WINDOWS DESKTOP • OFFLINE INDIE GAME • v0.1.0</span>
           </div>
 
-          <!-- Stylized Display Title -->
           <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-semibold tracking-[0.16em] leading-[1.12] title-lotus">
             THE LAST LOTUS
           </h1>
 
-          <!-- Minimalist Hairline Geometric Lotus Ornament Divider -->
           <div class="flex items-center gap-3 my-5">
             <div class="h-px w-16 bg-gradient-to-r from-lantern/70 to-transparent"></div>
             <svg class="w-5 h-5 text-lotus/90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -338,33 +332,30 @@
             <div class="h-px flex-1 max-w-[140px] bg-gradient-to-r from-jade/60 to-transparent"></div>
           </div>
 
-          <!-- One-Line Hook -->
           <p class="text-base sm:text-lg text-slate-200/95 leading-relaxed font-normal mb-8">
             ลอบเร้นผ่านบึงศาลเจ้าโบราณในโลก 3D Voxel เพื่อคืนดอกบัวแสงจันทร์สู่แท่นบูชา
           </p>
 
-          <!-- Primary & Secondary CTAs -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
-            <button type="button" onclick="openDownloadModal('msi')" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-lantern via-amber-300 to-lantern text-[#071116] font-semibold text-sm shadow-xl shadow-lantern/20 hover:brightness-105 active:scale-[0.98] transition">
+            <button type="button" onclick="openDownloadModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-lantern via-amber-300 to-lantern text-[#071116] font-semibold text-sm shadow-xl shadow-lantern/20 hover:brightness-105 active:scale-[0.98] transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-              <span>ดาวน์โหลดสำหรับ Windows (.msi)</span>
+              <span>ดาวน์โหลดสำหรับ Windows (.msi • 3.16 MB)</span>
             </button>
-            <a href="#security" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl glass-panel text-slate-100 hover:bg-white/[0.08] text-sm font-medium transition">
+            <a href="https://www.virustotal.com/gui/file/e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl glass-panel text-slate-100 hover:bg-white/[0.08] text-sm font-medium transition">
               <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              <span>ดูวิธีตรวจสอบความปลอดภัย</span>
+              <span>ผลตรวจ VirusTotal 0/60 ↗</span>
             </a>
           </div>
 
           <!-- Compact Real-Facts Trust Strip -->
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300/90">
-            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-jade"></span>ฟรี 100%</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-jade"></span>เล่นออฟไลน์</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-jade"></span>VirusTotal 0/60 Clean</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-jade"></span>ออฟไลน์ 100%</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-lantern"></span>สิทธิ์ผู้ใช้ปกติ (asInvoker)</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-lotus"></span>ไม่เก็บข้อมูลส่วนตัว</span>
           </div>
         </div>
 
-        <!-- Right Column: Intentionally Open Showcase Stage for Live 3D Red Panda -->
         <div class="lg:col-span-6 hidden lg:block min-h-[360px]" aria-hidden="true"></div>
       </div>
     </section>
@@ -390,7 +381,6 @@
             </div>
           </div>
 
-          <!-- 3 Compact Minimal Concept Cards -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <article class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-6 hover:border-jade/35 transition">
               <div class="w-10 h-10 rounded-xl bg-jade/15 border border-jade/25 flex items-center justify-center text-jade mb-4">
@@ -427,7 +417,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 03: OFFICIAL DOWNLOAD CENTER (#download)          -->
+    <!-- SECTION 03: OFFICIAL VERIFIED DOWNLOAD (.MSI ONLY)        -->
     <!-- ========================================================= -->
     <section id="download" data-section="download" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -437,66 +427,73 @@
             <div>
               <p class="font-tech text-xs tracking-[0.2em] uppercase text-lantern mb-2">03 / Official Distribution</p>
               <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">ดาวน์โหลด The Last Lotus v0.1.0</h2>
-              <p class="text-sm text-slate-300 mt-1.5">Windows 10 / 11 (64-bit x64) • ไฟล์ติดตั้งทางการจาก Tauri v2 Build</p>
+              <p class="text-sm text-slate-300 mt-1.5">Windows 10 / 11 (64-bit x64) • แจกเฉพาะตัวติดตั้งทางการ <code class="font-mono text-jade">.msi</code> ที่ผ่านการตรวจสอบสะอาด 100%</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-300">
               <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10">Bundle ID: com.bank.thelastlotus</span>
-              <span class="px-3 py-1.5 rounded-xl bg-jade/10 border border-jade/25 text-jade">asInvoker (Standard User)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-jade/10 border border-jade/25 text-jade">asInvoker • 0/60 Clean</span>
             </div>
           </div>
 
-          <!-- Two Clean Installer Cards -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Card 1: MSI (Recommended) -->
-            <div class="rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-lantern/35 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <!-- 2-Column Verified Download + Integrity Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Primary MSI Installer Card -->
+            <div class="lg:col-span-7 rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-lantern/35 p-6 sm:p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-3 mb-4">
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lantern/20 border border-lantern/40 text-lantern font-tech text-[11px] font-semibold uppercase tracking-wider">
-                    แนะนำ • Recommended
+                    Official Release • Verified
                   </span>
-                  <span class="font-mono text-xs text-slate-400">WiX Toolset</span>
+                  <span class="font-mono text-xs text-slate-300">3.16 MB • WiX Toolset</span>
                 </div>
-                <h3 class="text-xl font-semibold text-white mb-1.5">Windows Installer (.msi)</h3>
-                <p class="font-mono text-xs text-amber-200/90 bg-black/30 border border-white/10 rounded-lg px-3 py-2 mb-4 break-all">
-                  The Last Lotus_0.1.0_x64_en-US.msi
+                <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2">Windows Installer (.msi)</h3>
+                <p id="card-filename" class="font-mono text-xs text-amber-200/95 bg-black/35 border border-white/10 rounded-lg px-3.5 py-2.5 mb-4 break-all">
+                  The.Last.Lotus_0.1.0_x64_en-US.msi
                 </p>
                 <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  มาตรฐานการติดตั้ง Windows ทางการ สร้างทางลัดบนเดสก์ท็อปและ Start Menu พร้อมรองรับการถอนการติดตั้งผ่าน Windows Settings อย่างสะอาดหมดจด
+                  ตัวติดตั้งมาตรฐานของ Microsoft Windows สร้างทางลัดบนเดสก์ท็อปและ Start Menu อัตโนมัติ รันด้วยสิทธิ์ผู้ใช้ปกติ และถอนการติดตั้งผ่าน Windows Settings ได้อย่างสะอาดหมดจด
                 </p>
               </div>
               <div class="space-y-3">
-                <button type="button" onclick="openDownloadModal('msi')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-lantern to-amber-300 text-[#071116] font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.99] transition shadow-lg shadow-lantern/15">
+                <button type="button" onclick="openDownloadModal()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-lantern via-amber-300 to-lantern text-[#071116] font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.99] transition shadow-lg shadow-lantern/20">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-                  <span id="btn-label-msi">ดาวน์โหลดตัวติดตั้ง (.msi)</span>
+                  <span>ดาวน์โหลดตัวติดตั้งทางการ (.msi • 3.16 MB)</span>
                 </button>
-                <p id="status-msi" class="text-[11px] font-mono text-center text-slate-400"></p>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                  <span id="status-msi"></span>
+                  <a id="card-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-jade hover:text-white underline underline-offset-4 transition">ดูหน้า GitHub Release ↗</a>
+                </div>
               </div>
             </div>
 
-            <!-- Card 2: NSIS Setup (.exe) -->
-            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.1] p-6 sm:p-7 flex flex-col justify-between">
+            <!-- Right: Live Integrity & VirusTotal Verification Panel -->
+            <div class="lg:col-span-5 rounded-2xl bg-white/[0.03] border border-jade/25 p-6 sm:p-7 flex flex-col justify-between gap-5">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-4">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-300 font-tech text-[11px] font-medium uppercase tracking-wider">
-                    Standard Setup
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="font-tech text-xs uppercase tracking-wider text-jade font-semibold">File Integrity Report</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-jade/15 border border-jade/30 text-jade font-mono text-[11px] font-semibold">
+                    0 / 60 Clean
                   </span>
-                  <span class="font-mono text-xs text-slate-400">NSIS Installer</span>
                 </div>
-                <h3 class="text-xl font-semibold text-white mb-1.5">Setup Installer (.exe)</h3>
-                <p class="font-mono text-xs text-slate-200/90 bg-black/30 border border-white/10 rounded-lg px-3 py-2 mb-4 break-all">
-                  The Last Lotus_0.1.0_x64-setup.exe
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                  ไฟล์ติดตั้ง <code class="font-mono text-jade">.msi</code> ผ่านการตรวจสอบจากแอนติไวรัส 60 ค่ายบน VirusTotal โดยไม่พบการแจ้งเตือนแม้แต่รายการเดียว
                 </p>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  ตัวติดตั้งแบบ NSIS ที่คุ้นเคย กด Next → Install ได้ทันทีเหมือนเกมพีซีทั่วไป รันด้วยสิทธิ์ผู้ใช้ปกติโดยไม่ต้องขอสิทธิ์ผู้ดูแลระบบ
-                </p>
+
+                <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px] font-tech uppercase tracking-wider text-slate-400">
+                    <span>SHA-256 Checksum</span>
+                    <button id="copy-sha-btn" type="button" class="text-jade hover:text-white transition">Copy Hash</button>
+                  </div>
+                  <div id="card-sha256" class="font-mono text-[11px] text-jade break-all leading-relaxed">
+                    e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d
+                  </div>
+                </div>
               </div>
-              <div class="space-y-3">
-                <button type="button" onclick="openDownloadModal('exe')" class="w-full py-3.5 px-5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition">
-                  <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-                  <span id="btn-label-exe">ดาวน์โหลดตัวติดตั้ง (-setup.exe)</span>
-                </button>
-                <p id="status-exe" class="text-[11px] font-mono text-center text-slate-400"></p>
-              </div>
+
+              <a href="https://www.virustotal.com/gui/file/e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-jade/15 hover:bg-jade/25 border border-jade/30 text-jade font-semibold text-xs flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span>ตรวจสอบผลสแกนจริงบน VirusTotal ↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -512,7 +509,7 @@
           <p class="font-tech text-xs tracking-[0.2em] uppercase text-jade mb-2">04 / Trust &amp; Verification</p>
           <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-3">ความปลอดภัยและความโปร่งใสของไฟล์ติดตั้ง</h2>
           <p class="text-sm sm:text-base text-slate-300 max-w-3xl mb-8">
-            เราเข้าใจดีว่าการดาวน์โหลดเกมอินดี้จากผู้พัฒนาอิสระต้องอาศัยความมั่นใจ ข้อมูลด้านล่างทั้งหมดอ้างอิงจากค่าคอนฟิกจริงของตัวเกมและไฟล์ติดตั้ง Tauri v2 โดยไม่มีตัวเลขสมมติ
+            ข้อมูลทั้งหมดด้านล่างอ้างอิงจากค่าคอนฟิกจริงของตัวเกมและผลสแกนสาธารณะของไฟล์ติดตั้ง <code class="font-mono text-jade">.msi</code> เพื่อความสบายใจของผู้เล่นทุกคน
           </p>
 
           <!-- 4 Real Safety Guarantees -->
@@ -533,9 +530,9 @@
               <p class="text-xs text-slate-300/90 leading-relaxed">ลบตัวเกมออกได้หมดจดผ่าน Windows Settings &gt; Installed apps</p>
             </div>
             <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-              <div class="text-jade font-mono text-xs mb-2">04 · Verifiable</div>
-              <h3 class="text-sm font-semibold text-white mb-1.5">โปร่งใสตรวจสอบได้</h3>
-              <p class="text-xs text-slate-300/90 leading-relaxed">รองรับการตรวจสอบค่า SHA-256 Checksum จริงและลิงก์ผลสแกน VirusTotal</p>
+              <div class="text-jade font-mono text-xs mb-2">04 · 0 / 60 Clean</div>
+              <h3 class="text-sm font-semibold text-white mb-1.5">ตรวจเช็ก SHA-256 ได้จริง</h3>
+              <p class="text-xs text-slate-300/90 leading-relaxed">ตรวจสอบรหัสไฟล์เทียบกับผลสแกนสาธารณะบน VirusTotal ได้ทันทีหลังดาวน์โหลด</p>
             </div>
           </div>
 
@@ -548,11 +545,11 @@
                   ทำไม Windows SmartScreen อาจแจ้งเตือน?
                 </h3>
                 <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  เกมอินดี้แจกฟรีที่ไม่ได้ซื้อใบรับรองดิจิทัลแบบเสียค่าใช้จ่ายรายปี (EV Code Signing Certificate) มักจะแสดงหน้าต่างสีน้ำเงิน <span class="font-mono text-xs text-sky-300">"Windows protected your PC"</span> เมื่อเปิดติดตั้งครั้งแรก ซึ่งเป็นกลไกปกติของ Windows สำหรับโปรแกรมใหม่ที่ยังไม่มียอดติดตั้งจำนวนมาก
+                  เกมอินดี้แจกฟรีที่ไม่ได้ซื้อใบรับรองดิจิทัลแบบเสียค่าใช้จ่ายรายปี (Code Signing Certificate) อาจแสดงหน้าต่างสีน้ำเงิน <span class="font-mono text-xs text-sky-300">"Windows protected your PC"</span> เมื่อเปิดติดตั้งครั้งแรก ซึ่งเป็นกลไกปกติของ Windows สำหรับโปรแกรมใหม่ที่ยังไม่มียอดติดตั้งจำนวนมาก
                 </p>
               </div>
               <div class="text-xs text-slate-400 border-t border-white/10 pt-3">
-                คุณสามารถตรวจสอบค่า SHA-256 ด้านล่างก่อนกดติดตั้ง เพื่อยืนยันว่าไฟล์ไม่ถูกแก้ไขระหว่างดาวน์โหลด
+                คุณสามารถเทียบค่า SHA-256 ด้านล่างก่อนกดติดตั้ง เพื่อยืนยันว่าเป็นไฟล์ต้นฉบับที่ผ่านผลตรวจ 0/60 ทุกประการ
               </div>
             </div>
 
@@ -577,12 +574,12 @@
             </div>
           </div>
 
-          <!-- Self-Verification Box (PowerShell SHA-256 + Honest Config Slots) -->
+          <!-- Self-Verification Box (PowerShell SHA-256 + Real Verified Values) -->
           <div class="rounded-2xl bg-black/35 border border-white/10 p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h3 class="text-sm font-semibold text-white">ตรวจสอบความถูกต้องของไฟล์ด้วยตัวเอง (PowerShell SHA-256)</h3>
-                <p class="text-xs text-slate-400 mt-0.5">เปิด PowerShell ในโฟลเดอร์ Downloads แล้วรันคำสั่งนี้เพื่อเทียบค่าแฮช</p>
+                <p class="text-xs text-slate-400 mt-0.5">เปิด PowerShell ในโฟลเดอร์ Downloads แล้วรันคำสั่งนี้เพื่อเทียบค่าแฮช (ไม่แยกพิมพ์เล็ก-ใหญ่)</p>
               </div>
               <button id="copy-hash-cmd-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-jade/15 hover:bg-jade/25 border border-jade/30 text-jade text-xs font-medium transition shrink-0">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -591,14 +588,13 @@
             </div>
 
             <div class="rounded-xl bg-[#050c10] border border-white/10 px-4 py-3 font-mono text-xs text-amber-200/95 overflow-x-auto mb-5">
-              <code id="ps-hash-cmd">Get-FileHash ".\The Last Lotus_0.1.0_x64_en-US.msi" -Algorithm SHA256</code>
+              <code id="ps-hash-cmd"></code>
             </div>
 
-            <!-- Honest Checksum & VirusTotal Slots driven by RELEASE_CONFIG -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div class="rounded-xl bg-white/[0.025] border border-white/[0.08] p-4">
                 <div class="font-tech text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Official SHA-256 Checksum (.msi)</div>
-                <div id="checksum-msi-display" class="font-mono text-slate-300 break-all"></div>
+                <div id="checksum-msi-display" class="font-mono text-jade break-all"></div>
               </div>
               <div class="rounded-xl bg-white/[0.025] border border-white/[0.08] p-4 flex flex-col justify-between">
                 <div class="font-tech text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">VirusTotal Public Report</div>
@@ -623,6 +619,10 @@
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="font-tech text-slate-400">Operating System</div>
               <div class="sm:col-span-2 text-slate-100">Windows 10 / 11 (64-bit x64)</div>
+            </div>
+            <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="font-tech text-slate-400">Installer Format</div>
+              <div class="sm:col-span-2 text-slate-100">Microsoft Windows Installer (<code class="font-mono text-xs text-jade">.msi</code> • 3.16 MB • WiX Toolset)</div>
             </div>
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="font-tech text-slate-400">Runtime &amp; Engine</div>
@@ -673,6 +673,7 @@
             <a href="#overview" class="hover:text-white transition">Overview</a>
             <a href="#download" class="hover:text-white transition">Download</a>
             <a href="#security" class="hover:text-white transition">Security</a>
+            <a id="footer-vt-link" href="https://www.virustotal.com/gui/file/e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d" target="_blank" rel="noopener noreferrer" class="hover:text-jade transition">VirusTotal 0/60</a>
             <button id="export-svg-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 transition">
               <svg class="w-3.5 h-3.5 text-lantern" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
               <span>Export Icon (.SVG)</span>
@@ -693,16 +694,19 @@
       </button>
 
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-lantern/15 border border-lantern/30 flex items-center justify-center text-lantern">
+        <div class="w-10 h-10 rounded-xl bg-jade/15 border border-jade/30 flex items-center justify-center text-jade">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
         <div>
-          <p class="font-tech text-[11px] uppercase tracking-widest text-jade">Pre-Flight Verification</p>
-          <h3 id="modal-title" class="text-lg font-semibold text-white">เตรียมดาวน์โหลดไฟล์ติดตั้ง</h3>
+          <p class="font-tech text-[11px] uppercase tracking-widest text-jade">Pre-Flight Verification • 0/60 Clean</p>
+          <h3 id="modal-title" class="text-lg font-semibold text-white">ดาวน์โหลดตัวติดตั้ง Windows (.msi)</h3>
         </div>
       </div>
 
-      <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 mb-4 font-mono text-xs text-amber-200/95 break-all" id="modal-filename"></div>
+      <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 mb-4 space-y-1.5">
+        <div class="font-mono text-xs text-amber-200/95 break-all" id="modal-filename"></div>
+        <div class="font-mono text-[11px] text-slate-400 break-all">SHA-256: <span id="modal-sha" class="text-jade"></span></div>
+      </div>
 
       <div id="modal-status-box" class="rounded-xl p-4 mb-5 text-xs leading-relaxed"></div>
 
@@ -738,55 +742,61 @@
   <script>
     /**
      * =========================================================================
-     * RELEASE_CONFIG — Developer Production Links & Verified Hashes
+     * RELEASE_CONFIG — ตั้งค่าลิงก์ดาวน์โหลดจริงตรงนี้จุดเดียว
      * -------------------------------------------------------------------------
-     * Leave any field as "" while preparing your release; the UI will honestly
-     * show a "Pending Release Link" state without inventing any fake data.
-     * Paste your real GitHub Releases / itch.io URLs & real SHA-256 hashes here.
+     * ค่าเริ่มต้นตั้งเป็น "./The.Last.Lotus_0.1.0_x64_en-US.msi":
+     * - วิธีที่ 1 (ง่ายสุด): วางไฟล์ The.Last.Lotus_0.1.0_x64_en-US.msi ไว้โฟลเดอร์เดียวกับ index.html
+     * - วิธีที่ 2 (ใช้ GitHub Releases): เปลี่ยนค่า msiUrl ด้านล่างเป็นลิงก์จาก GitHub Release ของคุณ
+     *   เช่น "https://github.com/YOUR_USERNAME/the-last-lotus/releases/download/v0.1.0/The.Last.Lotus_0.1.0_x64_en-US.msi"
      * =========================================================================
      */
     const RELEASE_CONFIG = {
       version: "0.1.0",
       bundleId: "com.bank.thelastlotus",
-      msiFileName: "The Last Lotus_0.1.0_x64_en-US.msi",
-      exeFileName: "The Last Lotus_0.1.0_x64-setup.exe",
-      msiUrl: "",         // e.g. "https://github.com/bank/the-last-lotus/releases/download/v0.1.0/The.Last.Lotus_0.1.0_x64_en-US.msi"
-      exeSetupUrl: "",    // e.g. "https://github.com/bank/the-last-lotus/releases/download/v0.1.0/The.Last.Lotus_0.1.0_x64-setup.exe"
-      msiSha256: "",      // Real SHA-256 from Get-FileHash
-      exeSha256: "",      // Real SHA-256 from Get-FileHash
-      virusTotalUrl: "",  // Real VirusTotal report URL
-      githubRepoUrl: "",
-      contactLink: ""
+      msiFileName: "The.Last.Lotus_0.1.0_x64_en-US.msi",
+      msiSize: "3.16 MB",
+      msiUrl: "./The.Last.Lotus_0.1.0_x64_en-US.msi",
+      msiSha256: "e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d",
+      virusTotalScore: "0 / 60",
+      virusTotalUrl: "https://www.virustotal.com/gui/file/e3548f2a3cb1a49f0e21599f51d3ac2984603f4c907dd846a7c737008ad4123d",
+      githubReleaseUrl: ""
     };
 
-    // Hydrate honest status labels from RELEASE_CONFIG
     function hydrateReleaseUI() {
       const msiStatus = document.getElementById('status-msi');
-      const exeStatus = document.getElementById('status-exe');
+      const cardFile = document.getElementById('card-filename');
+      const cardSha = document.getElementById('card-sha256');
       const checksumDisplay = document.getElementById('checksum-msi-display');
       const vtDisplay = document.getElementById('virustotal-display');
+      const psCmd = document.getElementById('ps-hash-cmd');
+      const repoLink = document.getElementById('card-repo-link');
+
+      cardFile.textContent = RELEASE_CONFIG.msiFileName;
+      cardSha.textContent = RELEASE_CONFIG.msiSha256;
+      checksumDisplay.textContent = RELEASE_CONFIG.msiSha256;
+      psCmd.textContent = `Get-FileHash ".\\${RELEASE_CONFIG.msiFileName}" -Algorithm SHA256`;
 
       msiStatus.textContent = RELEASE_CONFIG.msiUrl
-        ? 'พร้อมดาวน์โหลดจากลิงก์ทางการ'
-        : 'รอเชื่อมต่อลิงก์ไฟล์จริงก่อนเผยแพร่ (Pending Release Link)';
-      exeStatus.textContent = RELEASE_CONFIG.exeSetupUrl
-        ? 'พร้อมดาวน์โหลดจากลิงก์ทางการ'
-        : 'รอเชื่อมต่อลิงก์ไฟล์จริงก่อนเผยแพร่ (Pending Release Link)';
+        ? `พร้อมดาวน์โหลด • ${RELEASE_CONFIG.msiSize} • VirusTotal ${RELEASE_CONFIG.virusTotalScore}`
+        : 'กรุณาใส่ลิงก์ .msi ใน RELEASE_CONFIG.msiUrl';
 
-      checksumDisplay.textContent = RELEASE_CONFIG.msiSha256
-        ? RELEASE_CONFIG.msiSha256
-        : 'รอเชื่อมต่อค่า SHA-256 จริงใน RELEASE_CONFIG.msiSha256';
+      vtDisplay.innerHTML = `<a href="${RELEASE_CONFIG.virusTotalUrl}" target="_blank" rel="noopener noreferrer" class="text-jade underline underline-offset-4 hover:text-white transition">ผ่านการตรวจสอบ ${RELEASE_CONFIG.virusTotalScore} (เปิดรายงาน VirusTotal) ↗</a>`;
 
-      if (RELEASE_CONFIG.virusTotalUrl) {
-        vtDisplay.innerHTML = `<a href="${RELEASE_CONFIG.virusTotalUrl}" target="_blank" rel="noopener noreferrer" class="text-jade underline underline-offset-4 hover:text-white transition">เปิดดูรายงาน VirusTotal ทางการ ↗</a>`;
-      } else {
-        vtDisplay.textContent = 'รอเชื่อมต่อลิงก์ผลสแกนจริงใน RELEASE_CONFIG.virusTotalUrl';
+      if (RELEASE_CONFIG.githubReleaseUrl) {
+        repoLink.href = RELEASE_CONFIG.githubReleaseUrl;
+        repoLink.classList.remove('hidden');
       }
     }
     hydrateReleaseUI();
 
-    // Clipboard helper compatible with iframes
-    function copyTextToClipboard(text, message) {
+    async function copyTextToClipboard(text, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(message || 'คัดลอกเรียบร้อยแล้ว');
+          return;
+        } catch (_) {}
+      }
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -796,7 +806,7 @@
       try {
         document.execCommand('copy');
         showToast(message || 'คัดลอกเรียบร้อยแล้ว');
-      } catch (e) {
+      } catch (_) {
         showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
       }
       document.body.removeChild(ta);
@@ -816,34 +826,35 @@
     }
 
     document.getElementById('copy-hash-cmd-btn').addEventListener('click', () => {
-      const cmd = document.getElementById('ps-hash-cmd').textContent;
-      copyTextToClipboard(cmd, 'คัดลอกคำสั่ง PowerShell Get-FileHash แล้ว');
+      copyTextToClipboard(document.getElementById('ps-hash-cmd').textContent, 'คัดลอกคำสั่ง PowerShell Get-FileHash แล้ว');
     });
 
-    // Download Verification Modal Logic
-    let activeModalFile = RELEASE_CONFIG.msiFileName;
-    window.openDownloadModal = function (type) {
-      const isMsi = type === 'msi';
-      const url = isMsi ? RELEASE_CONFIG.msiUrl : RELEASE_CONFIG.exeSetupUrl;
-      const fileName = isMsi ? RELEASE_CONFIG.msiFileName : RELEASE_CONFIG.exeFileName;
-      activeModalFile = fileName;
+    document.getElementById('copy-sha-btn').addEventListener('click', () => {
+      copyTextToClipboard(RELEASE_CONFIG.msiSha256, 'คัดลอกค่า SHA-256 แล้ว');
+    });
 
-      document.getElementById('modal-filename').textContent = fileName;
+    window.openDownloadModal = function () {
+      const url = (RELEASE_CONFIG.msiUrl || '').trim();
+      const fileName = RELEASE_CONFIG.msiFileName;
+
+      document.getElementById('modal-filename').textContent = `${fileName} (${RELEASE_CONFIG.msiSize})`;
+      document.getElementById('modal-sha').textContent = RELEASE_CONFIG.msiSha256;
       document.getElementById('modal-ps-cmd').textContent = `Get-FileHash ".\\${fileName}" -Algorithm SHA256`;
 
       const statusBox = document.getElementById('modal-status-box');
       if (url) {
         statusBox.className = 'rounded-xl p-4 mb-5 text-xs leading-relaxed bg-jade/10 border border-jade/30 text-jade';
-        statusBox.innerHTML = `<strong>กำลังเริ่มดาวน์โหลดไฟล์จริง...</strong><br>หากเบราว์เซอร์ไม่เริ่มดาวน์โหลดอัตโนมัติ <a href="${url}" class="underline text-white">คลิกที่นี่เพื่อดาวน์โหลด</a>`;
+        statusBox.innerHTML = `<strong>กำลังเริ่มดาวน์โหลดไฟล์ติดตั้งทางการ (.msi)...</strong><br>หากเบราว์เซอร์ไม่เริ่มดาวน์โหลดอัตโนมัติ <a href="${url}" download="${fileName}" class="underline text-white font-semibold">คลิกที่นี่เพื่อดาวน์โหลด</a>`;
         const a = document.createElement('a');
         a.href = url;
-        a.download = fileName;
+        a.setAttribute('download', fileName);
+        a.rel = 'noopener noreferrer';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
       } else {
         statusBox.className = 'rounded-xl p-4 mb-5 text-xs leading-relaxed bg-amber-400/10 border border-amber-400/30 text-amber-100';
-        statusBox.innerHTML = `<strong>โหมดพรีวิว — ยังไม่ได้เชื่อมลิงก์ไฟล์จริงใน RELEASE_CONFIG</strong><br>เมื่อพร้อมเผยแพร่ ให้วางลิงก์ดาวน์โหลดจริง (เช่น GitHub Releases หรือ itch.io) ลงในตัวแปร <code class="font-mono text-amber-300">RELEASE_CONFIG.${isMsi ? 'msiUrl' : 'exeSetupUrl'}</code> ระบบจะเริ่มดาวน์โหลดอัตโนมัติทันที`;
+        statusBox.innerHTML = `<strong>ยังไม่ได้ตั้งค่า RELEASE_CONFIG.msiUrl</strong><br>วางลิงก์ไฟล์ <code class="font-mono text-amber-300">.msi</code> จาก GitHub Release ลงใน <code class="font-mono text-amber-300">RELEASE_CONFIG.msiUrl</code>`;
       }
 
       const modal = document.getElementById('download-modal');
@@ -858,15 +869,16 @@
     };
 
     window.copyModalHashCmd = function () {
-      const cmd = document.getElementById('modal-ps-cmd').textContent;
-      copyTextToClipboard(cmd, 'คัดลอกคำสั่งตรวจสอบ SHA-256 แล้ว');
+      copyTextToClipboard(document.getElementById('modal-ps-cmd').textContent, 'คัดลอกคำสั่งตรวจสอบ SHA-256 แล้ว');
     };
 
     document.getElementById('download-modal').addEventListener('click', (e) => {
       if (e.target.id === 'download-modal') closeDownloadModal();
     });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDownloadModal();
+    });
 
-    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -876,7 +888,6 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Export Minimal SVG Icon Utility
     document.getElementById('export-svg-btn').addEventListener('click', () => {
       const svgEl = document.getElementById('brand-logo-svg');
       const serializer = new XMLSerializer();
@@ -893,11 +904,10 @@
       showToast('ดาวน์โหลดไฟล์โลโก้ the-last-lotus-icon.svg แล้ว');
     });
 
-    // Scroll Progress + Scroll-Spy + Breadcrumb Active Pill
     const SECTION_LABELS = {
       overview: '• Overview',
       concept: '• Story & Concept',
-      download: '• Download',
+      download: '• Download (.msi)',
       security: '• Security & Verification',
       specs: '• System Specs'
     };
@@ -925,11 +935,9 @@
       document.querySelectorAll('.spy-item').forEach((item) => {
         const isActive = item.getAttribute('data-spy') === activeId;
         const dot = item.querySelector('.spy-dot');
-        if (isActive) {
-          dot.className = 'spy-dot font-mono text-[10px] px-2.5 py-1 rounded-full border border-lantern/70 bg-lantern/20 text-lantern font-semibold transition-all shadow-lg shadow-lantern/20';
-        } else {
-          dot.className = 'spy-dot font-mono text-[10px] px-2 py-1 rounded-full border border-white/15 bg-[#071116]/75 text-slate-400 transition-all';
-        }
+        dot.className = isActive
+          ? 'spy-dot font-mono text-[10px] px-2.5 py-1 rounded-full border border-lantern/70 bg-lantern/20 text-lantern font-semibold transition-all shadow-lg shadow-lantern/20'
+          : 'spy-dot font-mono text-[10px] px-2 py-1 rounded-full border border-white/15 bg-[#071116]/75 text-slate-400 transition-all';
       });
 
       document.querySelectorAll('.nav-link').forEach((link) => {
@@ -940,7 +948,7 @@
     }
 
     window.addEventListener('scroll', updateScrollUI, { passive: true });
-    window.addEventListener('load', updateScrollUI);
+    updateScrollUI();
   </script>
 
   <!-- ========================================================= -->
@@ -950,7 +958,7 @@
     import * as THREE from 'three';
 
     // =========================================================================
-    // 1. EXACT RED PANDA VOXEL ASSET (Verbatim)
+    // 1. RED PANDA VOXEL ASSET
     // =========================================================================
     function createRedPandaAsset(THREE) {
       class Spring1D {
@@ -967,10 +975,7 @@
           this.val += this.vel * dt;
           return this.val;
         }
-        reset(v = 0) {
-          this.val = v;
-          this.vel = 0;
-        }
+        reset(v = 0) { this.val = v; this.vel = 0; }
       }
 
       class VoxelGrid {
@@ -1100,7 +1105,11 @@
                 const aoFactor = entry.mat === 'emissive' ? 1.0 : (1.0 - occ * 0.115);
                 aos[c] = aoFactor;
                 tmpColor.setHex(entry.hex);
-                bucket.col.push(Math.min(1, Math.max(0, tmpColor.r * aoFactor + jitter)), Math.min(1, Math.max(0, tmpColor.g * aoFactor + jitter * 0.85)), Math.min(1, Math.max(0, tmpColor.b * aoFactor + jitter * 0.7)));
+                bucket.col.push(
+                  Math.min(1, Math.max(0, tmpColor.r * aoFactor + jitter)),
+                  Math.min(1, Math.max(0, tmpColor.g * aoFactor + jitter * 0.85)),
+                  Math.min(1, Math.max(0, tmpColor.b * aoFactor + jitter * 0.7))
+                );
               }
               if (aos[0] + aos[2] > aos[1] + aos[3]) bucket.idx.push(baseIndex, baseIndex + 1, baseIndex + 2, baseIndex, baseIndex + 2, baseIndex + 3);
               else bucket.idx.push(baseIndex + 1, baseIndex + 2, baseIndex + 3, baseIndex + 1, baseIndex + 3, baseIndex);
@@ -1523,7 +1532,7 @@
     }
 
     // =========================================================================
-    // 2. SHRINE POND DIORAMA (Full Voxel Implementation)
+    // 2. SHRINE POND DIORAMA
     // =========================================================================
     function createShrinePondDiorama(THREE, options = {}) {
       const seed = options.seed ?? 20260719;
@@ -1562,12 +1571,8 @@
       const root = new THREE.Group();
       root.name = 'ShrinePondDiorama';
 
-      // 64x24x64 0.25m occupancy grid (-8..+8 in X/Z, yBase=-2.0..+4.0)
-      const NX = 64, NY = 24, NZ = 64;
-      const VS = 0.25;
-      const yOffset = -8; // grid y=8 corresponds to world y=0
+      const NX = 64, NY = 24, NZ = 64, VS = 0.25, yOffset = -8;
       const grid = new Uint8Array(NX * NY * NZ);
-
       const idx3 = (x, y, z) => (y * NZ + z) * NX + x;
       const inBounds = (x, y, z) => x >= 0 && x < NX && y >= 0 && y < NY && z >= 0 && z < NZ;
       const setVox = (x, y, z, id) => { if (inBounds(x, y, z)) grid[idx3(x, y, z)] = id; };
@@ -1576,29 +1581,12 @@
       const wzToGz = (wz) => Math.round(wz / VS + NZ / 2);
       const wyToGy = (wy) => Math.round(wy / VS - yOffset);
 
-      // Material IDs
       const PALETTE = {
-        1: 0x26323a, // deep slate cutaway
-        2: 0x3b4448, // clay / mid rock
-        3: 0x2d2a24, // peat soil
-        4: 0x3f544a, // recessed pond pebble
-        5: 0x344a3f, // wet bank moss
-        6: 0x456e4d, // lush bank moss
-        7: 0x5c8a58, // bright moss highlight
-        8: 0x47545a, // boulder stone
-        9: 0x2d3a40, // wet capillary boulder base
-        10: 0x6b4c35, // wooden bridge plank
-        11: 0x4f3625, // dark timber post / curb
-        12: 0x2e7a68, // inlaid jade offering pad
-        13: 0x45a38b, // jade trim highlight
-        14: 0x636e73, // carved shrine stone
-        15: 0x475257, // dark shrine roof slate
-        16: 0xd9c7a3, // shimenawa rope
-        17: 0xf7f5eb, // shide paper
-        18: 0xffc86b, // glowing lantern / hearth core
+        1: 0x26323a, 2: 0x3b4448, 3: 0x2d2a24, 4: 0x3f544a, 5: 0x344a3f, 6: 0x456e4d,
+        7: 0x5c8a58, 8: 0x47545a, 9: 0x2d3a40, 10: 0x6b4c35, 11: 0x4f3625, 12: 0x2e7a68,
+        13: 0x45a38b, 14: 0x636e73, 15: 0x475257, 16: 0xd9c7a3, 17: 0xf7f5eb, 18: 0xffc86b,
       };
 
-      // 1. Base geological strata, recessed pond floor & outer mossy bank rim
       for (let gx = 0; gx < NX; gx++) {
         const wx = (gx - NX / 2) * VS;
         for (let gz = 0; gz < NZ; gz++) {
@@ -1606,7 +1594,7 @@
           const distEdge = Math.max(Math.abs(wx), Math.abs(wz));
           const n = fbm2D(wx * 0.28 + 10, wz * 0.28 + 10, 3);
           const isRim = distEdge > 6.45 - n * 0.85;
-          const pondFloorY = Math.floor(5 + n * 1.4); // ~ -0.75m to -0.5m
+          const pondFloorY = Math.floor(5 + n * 1.4);
           const topY = isRim ? Math.floor(8 + n * 2.5) : pondFloorY;
 
           for (let gy = 0; gy <= topY; gy++) {
@@ -1614,16 +1602,12 @@
             if (gy <= 2) mat = 1;
             else if (gy <= 4) mat = 2;
             else if (gy < topY) mat = 3;
-            else {
-              if (!isRim) mat = (hash2(gx, gz) > 0.65) ? 5 : 4;
-              else mat = (n > 0.56) ? 7 : 6;
-            }
+            else mat = !isRim ? (hash2(gx, gz) > 0.65 ? 5 : 4) : (n > 0.56 ? 7 : 6);
             setVox(gx, gy, gz, mat);
           }
         }
       }
 
-      // 2. Four Large Mossy Boulders with capillary wet-edge darkening & moss caps
       const boulders = [
         { name: 'boulder_nw', x: -3.8, z: -2.6, rx: 1.45, ry: 1.25, rz: 1.35 },
         { name: 'boulder_ne', x:  3.8, z: -2.2, rx: 1.50, ry: 1.35, rz: 1.30 },
@@ -1641,7 +1625,7 @@
               if (dx * dx + dy * dy + dz * dz + warp <= 1.0) {
                 const wy = (gy + yOffset) * VS;
                 let mat = 8;
-                if (wy <= -0.05) mat = 9; // capillary wet base
+                if (wy <= -0.05) mat = 9;
                 else if (dy > 0.42 && fbm2D(gx * 0.3, gz * 0.3, 2) > 0.36) mat = dy > 0.65 ? 7 : 6;
                 setVox(gx, gy, gz, mat);
               }
@@ -1650,21 +1634,18 @@
         }
       }
 
-      // 3. Wooden Entrance Bridge & Shrine Deck (x: -2.6..+2.6, z: +4.8..+7.5, top flush at y=0)
-      const deckGy = wyToGy(0.0); // gy = 8 -> top face near y=0
+      const deckGy = wyToGy(0.0);
       for (let gx = wxToGx(-2.6); gx <= wxToGx(2.6); gx++) {
         const wx = (gx - NX / 2) * VS;
         for (let gz = wzToGz(4.8); gz <= wzToGz(7.5); gz++) {
           const wz = (gz - NZ / 2) * VS;
-          // Deck support pilings
           if ((Math.abs(wx) > 2.25 || Math.abs(wx) < 0.2) && (Math.abs(wz - 5.0) < 0.2 || Math.abs(wz - 7.2) < 0.2)) {
             for (let py = 4; py < deckGy; py++) setVox(gx, py, gz, 11);
           }
-          // Inlaid jade offering pad (x: -1..+1, z: +5.05..+6.15)
           const isJade = Math.abs(wx) <= 1.0 && wz >= 5.05 && wz <= 6.15;
           const isJadeBorder = isJade && (Math.abs(wx) > 0.78 || wz < 5.26 || wz > 5.94);
           const isCurb = Math.abs(wx) > 2.35;
-          let mat = isJade ? (isJadeBorder ? 13 : 12) : (isCurb ? 11 : 10);
+          const mat = isJade ? (isJadeBorder ? 13 : 12) : (isCurb ? 11 : 10);
           setVox(gx, deckGy - 1, gz, 11);
           setVox(gx, deckGy, gz, mat);
           if (isCurb && (Math.abs(wz - 4.95) < 0.2 || Math.abs(wz - 6.2) < 0.2 || Math.abs(wz - 7.35) < 0.2)) {
@@ -1674,55 +1655,38 @@
         }
       }
 
-      // 4. Mossy Stone Shrine Altar at (0, 0, +6.95)
       const sCx = wxToGx(0), sCz = wzToGz(6.95);
-      // Stepped plinth
       for (let dx = -5; dx <= 5; dx++) for (let dz = -2; dz <= 2; dz++) {
         setVox(sCx + dx, deckGy + 1, sCz + dz, 14);
         if (Math.abs(dx) <= 4 && Math.abs(dz) <= 1) setVox(sCx + dx, deckGy + 2, sCz + dz, 14);
       }
-      // 4 carved pillars
       for (const px of [-3, 3]) for (const pz of [-1, 1]) {
         for (let py = 3; py <= 8; py++) setVox(sCx + px, deckGy + py, sCz + pz, 14);
       }
-      // Glowing hearth core
       for (let dx = -1; dx <= 1; dx++) {
         setVox(sCx + dx, deckGy + 3, sCz, 18);
         setVox(sCx + dx, deckGy + 4, sCz, 18);
       }
-      // Shimenawa rope + shide
       for (let dx = -2; dx <= 2; dx++) setVox(sCx + dx, deckGy + 7, sCz - 1, 16);
       setVox(sCx - 1, deckGy + 6, sCz - 1, 17);
       setVox(sCx + 1, deckGy + 6, sCz - 1, 17);
-      // Curved upturned layered voxel stone roof & roof moss
       for (let dx = -6; dx <= 6; dx++) for (let dz = -3; dz <= 3; dz++) {
         const up = Math.abs(dx) >= 5 ? 1 : 0;
         setVox(sCx + dx, deckGy + 9 + up, sCz + dz, 15);
         if (Math.abs(dx) <= 4 && Math.abs(dz) <= 2) setVox(sCx + dx, deckGy + 10, sCz + dz, 15);
         if (Math.abs(dx) <= 2 && Math.abs(dz) <= 1) setVox(sCx + dx, deckGy + 11, sCz + dz, 14);
-        if (Math.abs(dx) <= 4 && Math.abs(dz) <= 2 && hash2(dx + 12, dz + 5) > 0.68) {
-          setVox(sCx + dx, deckGy + 11, sCz + dz, 6);
-        }
+        if (Math.abs(dx) <= 4 && Math.abs(dz) <= 2 && hash2(dx + 12, dz + 5) > 0.68) setVox(sCx + dx, deckGy + 11, sCz + dz, 6);
       }
 
-      // 5. Flanking Stone Toro Lanterns at (-2.15, 0, +5.75) and (+2.15, 0, +5.75)
-      const lanternPos = [
-        new THREE.Vector3(-2.15, 0, 5.75),
-        new THREE.Vector3( 2.15, 0, 5.75),
-      ];
+      const lanternPos = [new THREE.Vector3(-2.15, 0, 5.75), new THREE.Vector3(2.15, 0, 5.75)];
       for (const lp of lanternPos) {
         const lx = wxToGx(lp.x), lz = wzToGz(lp.z);
-        setVox(lx, deckGy + 1, lz, 14);
-        setVox(lx, deckGy + 2, lz, 14);
-        setVox(lx, deckGy + 3, lz, 14);
-        setVox(lx, deckGy + 4, lz, 18); // glowing fire box
-        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
-          setVox(lx + dx, deckGy + 5, lz + dz, 15);
-        }
+        setVox(lx, deckGy + 1, lz, 14); setVox(lx, deckGy + 2, lz, 14); setVox(lx, deckGy + 3, lz, 14);
+        setVox(lx, deckGy + 4, lz, 18);
+        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) setVox(lx + dx, deckGy + 5, lz + dz, 15);
         setVox(lx, deckGy + 6, lz, 14);
       }
 
-      // Build culled voxel mesh (6-neighbor hollow culling)
       const pos = [], norm = [], col = [], indices = [];
       const emPos = [], emNorm = [], emCol = [], emIndices = [];
       const faces = [
@@ -1740,13 +1704,9 @@
             const id = getVox(gx, gy, gz);
             if (!id) continue;
             const isEm = id === 18;
-            const P = isEm ? emPos : pos;
-            const N = isEm ? emNorm : norm;
-            const C = isEm ? emCol : col;
-            const I = isEm ? emIndices : indices;
+            const P = isEm ? emPos : pos, N = isEm ? emNorm : norm, C = isEm ? emCol : col, I = isEm ? emIndices : indices;
             tmpC.setHex(PALETTE[id] || 0x555555);
             const jitter = isEm ? 0 : (hash2(gx * 1.3 + gy * 7.1, gz * 2.7) - 0.5) * 0.045;
-
             for (let f = 0; f < 6; f++) {
               const face = faces[f];
               if (getVox(gx + face.d[0], gy + face.d[1], gz + face.d[2]) !== 0) continue;
@@ -1754,17 +1714,9 @@
               const shade = face.d[1] > 0 ? 1.05 : (face.d[1] < 0 ? 0.65 : 0.88);
               for (let k = 0; k < 4; k++) {
                 const c = face.c[k];
-                P.push(
-                  (gx + c[0] - NX / 2 - 0.5) * VS,
-                  (gy + c[1] + yOffset - 0.5) * VS,
-                  (gz + c[2] - NZ / 2 - 0.5) * VS
-                );
+                P.push((gx + c[0] - NX / 2 - 0.5) * VS, (gy + c[1] + yOffset - 0.5) * VS, (gz + c[2] - NZ / 2 - 0.5) * VS);
                 N.push(face.d[0], face.d[1], face.d[2]);
-                C.push(
-                  Math.min(1, Math.max(0, tmpC.r * shade + jitter)),
-                  Math.min(1, Math.max(0, tmpC.g * shade + jitter)),
-                  Math.min(1, Math.max(0, tmpC.b * shade + jitter))
-                );
+                C.push(Math.min(1, Math.max(0, tmpC.r * shade + jitter)), Math.min(1, Math.max(0, tmpC.g * shade + jitter)), Math.min(1, Math.max(0, tmpC.b * shade + jitter)));
               }
               I.push(base, base + 1, base + 2, base, base + 2, base + 3);
             }
@@ -1777,9 +1729,7 @@
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       geo.setIndex(indices);
-      const voxelMesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-        vertexColors: true, roughness: 0.88, metalness: 0.04
-      }));
+      const voxelMesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0.04 }));
       voxelMesh.castShadow = true;
       voxelMesh.receiveShadow = true;
       root.add(voxelMesh);
@@ -1790,19 +1740,11 @@
         emGeo.setAttribute('normal', new THREE.Float32BufferAttribute(emNorm, 3));
         emGeo.setAttribute('color', new THREE.Float32BufferAttribute(emCol, 3));
         emGeo.setIndex(emIndices);
-        const emMesh = new THREE.Mesh(emGeo, new THREE.MeshStandardMaterial({
-          vertexColors: true, emissive: new THREE.Color(0xffb84d), emissiveIntensity: 1.9, roughness: 0.2
-        }));
-        root.add(emMesh);
+        root.add(new THREE.Mesh(emGeo, new THREE.MeshStandardMaterial({ vertexColors: true, emissive: new THREE.Color(0xffb84d), emissiveIntensity: 1.9, roughness: 0.2 })));
       }
 
-      // Warm breathing PointLights for Toro lanterns + Shrine Hearth
       const lanternLights = [];
-      const lightCoords = [
-        [-2.15, 1.15, 5.75, 2.2, 7.5],
-        [ 2.15, 1.15, 5.75, 2.2, 7.5],
-        [ 0.00, 1.10, 6.75, 2.6, 8.5],
-      ];
+      const lightCoords = [[-2.15, 1.15, 5.75, 2.2, 7.5], [2.15, 1.15, 5.75, 2.2, 7.5], [0.00, 1.10, 6.75, 2.6, 8.5]];
       for (const [lx, ly, lz, inten, dist] of lightCoords) {
         const pl = new THREE.PointLight(0xffb95c, inten, dist, 1.6);
         pl.position.set(lx, ly, lz);
@@ -1810,18 +1752,10 @@
         lanternLights.push({ light: pl, base: inten, phase: rand() * Math.PI * 2 });
       }
 
-      // 6. Translucent Shimmering Water Sheet + Instanced Rippling Water Tiles
       const waterY = -0.18;
       const waterSheet = new THREE.Mesh(
         new THREE.PlaneGeometry(13.2, 13.2),
-        new THREE.MeshPhysicalMaterial({
-          color: 0x0e3b46,
-          roughness: 0.14,
-          metalness: 0.1,
-          transmission: 0.25,
-          transparent: true,
-          opacity: 0.78,
-        })
+        new THREE.MeshPhysicalMaterial({ color: 0x0e3b46, roughness: 0.14, metalness: 0.1, transmission: 0.25, transparent: true, opacity: 0.78 })
       );
       waterSheet.rotation.x = -Math.PI / 2;
       waterSheet.position.y = waterY;
@@ -1829,9 +1763,7 @@
       root.add(waterSheet);
 
       const tileGeo = new THREE.BoxGeometry(0.42, 0.025, 0.42);
-      const tileMat = new THREE.MeshStandardMaterial({
-        color: 0x1a5a68, roughness: 0.2, metalness: 0.15, transparent: true, opacity: 0.42
-      });
+      const tileMat = new THREE.MeshStandardMaterial({ color: 0x1a5a68, roughness: 0.2, metalness: 0.15, transparent: true, opacity: 0.42 });
       const tilePositions = [];
       for (let x = -5.6; x <= 5.6; x += 0.62) {
         for (let z = -5.6; z <= 4.3; z += 0.62) {
@@ -1842,7 +1774,6 @@
       const waterTiles = new THREE.InstancedMesh(tileGeo, tileMat, tilePositions.length);
       root.add(waterTiles);
 
-      // Pulsing shoreline foam ripple rings around boulders
       const rippleRings = [];
       const ringMat = new THREE.MeshBasicMaterial({ color: 0x93e5d8, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
       for (const b of boulders) {
@@ -1853,29 +1784,20 @@
         rippleRings.push({ mesh: ring, phase: rand() * Math.PI * 2 });
       }
 
-      // 7. Sub-Voxel Notched Lily Pads & Pink Lotus Buds (including 3 moonlit lotus coves)
       const padMat = new THREE.MeshStandardMaterial({ color: 0x2f7d57, roughness: 0.7 });
       const lotusMat = new THREE.MeshStandardMaterial({ color: 0xf79ec0, emissive: 0x5c1835, emissiveIntensity: 0.45, roughness: 0.35 });
       const lotusCoreMat = new THREE.MeshStandardMaterial({ color: 0xffe484, emissive: 0xffb84d, emissiveIntensity: 1.1 });
       const lotusCoves = [
-        { x: -1.8, z: -0.6, hasLotus: true },
-        { x:  1.9, z:  0.4, hasLotus: true },
-        { x: -0.2, z: -2.9, hasLotus: true },
-        { x: -2.4, z:  3.4, hasLotus: false },
-        { x:  2.5, z:  3.6, hasLotus: false },
-        { x:  0.8, z:  2.7, hasLotus: false },
-        { x: -1.3, z:  2.9, hasLotus: false },
+        { x: -1.8, z: -0.6, hasLotus: true }, { x: 1.9, z: 0.4, hasLotus: true }, { x: -0.2, z: -2.9, hasLotus: true },
+        { x: -2.4, z: 3.4, hasLotus: false }, { x: 2.5, z: 3.6, hasLotus: false }, { x: 0.8, z: 2.7, hasLotus: false }, { x: -1.3, z: 2.9, hasLotus: false }
       ];
       for (const cove of lotusCoves) {
         for (let i = 0; i < 3; i++) {
-          const ang = rand() * Math.PI * 2;
-          const dist = i === 0 ? 0 : 0.38 + rand() * 0.42;
-          const r = 0.22 + rand() * 0.14;
+          const ang = rand() * Math.PI * 2, dist = i === 0 ? 0 : 0.38 + rand() * 0.42, r = 0.22 + rand() * 0.14;
           const pad = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03, 7, 1, false, 0, Math.PI * 1.82), padMat);
           pad.position.set(cove.x + Math.cos(ang) * dist, waterY + 0.025, cove.z + Math.sin(ang) * dist);
           pad.rotation.y = rand() * Math.PI * 2;
           root.add(pad);
-
           if (cove.hasLotus && i === 0) {
             const flower = new THREE.Group();
             flower.position.set(pad.position.x, waterY + 0.06, pad.position.z);
@@ -1883,25 +1805,19 @@
               const pa = (p / 6) * Math.PI * 2;
               const petal = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.04), lotusMat);
               petal.position.set(Math.cos(pa) * 0.09, 0.05, Math.sin(pa) * 0.09);
-              petal.rotation.y = -pa + Math.PI / 2;
-              petal.rotation.x = 0.35;
+              petal.rotation.y = -pa + Math.PI / 2; petal.rotation.x = 0.35;
               flower.add(petal);
             }
             const core = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), lotusCoreMat);
-            core.position.y = 0.07;
-            flower.add(core);
+            core.position.y = 0.07; flower.add(core);
             root.add(flower);
           }
         }
       }
 
-      // 8. Swaying Reeds & Pond Grass
       const reedMat = new THREE.MeshStandardMaterial({ color: 0x3f6e49, roughness: 0.85 });
       const reeds = [];
-      const reedClusters = [
-        [-4.9, 1.5], [-4.6, -1.2], [4.9, 0.8], [4.7, -3.5],
-        [-2.7, 4.7], [2.7, 4.7], [-3.1, 3.3], [3.2, 3.4]
-      ];
+      const reedClusters = [[-4.9, 1.5], [-4.6, -1.2], [4.9, 0.8], [4.7, -3.5], [-2.7, 4.7], [2.7, 4.7], [-3.1, 3.3], [3.2, 3.4]];
       for (const [rx, rz] of reedClusters) {
         for (let i = 0; i < 6; i++) {
           const h = 0.55 + rand() * 0.65;
@@ -1912,7 +1828,6 @@
         }
       }
 
-      // 9. 34 Floating Emissive Golden Fireflies & Spirit Motes
       const fireflies = [];
       const ffGeo = new THREE.BoxGeometry(0.055, 0.055, 0.055);
       const ffMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
@@ -1924,56 +1839,39 @@
         const by = 0.35 + rand() * 2.1;
         m.position.set(bx, by, bz);
         root.add(m);
-        fireflies.push({
-          mesh: m, bx, by, bz,
-          phase: rand() * Math.PI * 2,
-          speed: 0.7 + rand() * 1.1,
-          rad: 0.25 + rand() * 0.45
-        });
+        fireflies.push({ mesh: m, bx, by, bz, phase: rand() * Math.PI * 2, speed: 0.7 + rand() * 1.1, rad: 0.25 + rand() * 0.45 });
       }
 
       const dummy = new THREE.Object3D();
       let time = 0;
       function update(dt) {
         time += Math.min(dt, 0.05);
-
-        // Animate water tiles
         for (let i = 0; i < tilePositions.length; i++) {
           const tp = tilePositions[i];
           dummy.position.set(tp.x, waterY + Math.sin(time * tp.speed + tp.phase) * 0.018, tp.z);
-          dummy.rotation.set(0, 0, 0);
-          dummy.scale.set(1, 1, 1);
-          dummy.updateMatrix();
+          dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
           waterTiles.setMatrixAt(i, dummy.matrix);
         }
         waterTiles.instanceMatrix.needsUpdate = true;
 
-        // Animate ripple rings
         for (const rr of rippleRings) {
           const u = ((time * 0.32 + rr.phase) % 1);
           const s = 0.92 + u * 0.42;
           rr.mesh.scale.set(s, s, 1);
           rr.mesh.material.opacity = (1 - u) * 0.28;
         }
-
-        // Swaying reeds
         for (const r of reeds) {
           r.mesh.rotation.z = Math.sin(time * 1.8 + r.phase) * r.amp;
           r.mesh.rotation.x = Math.cos(time * 1.4 + r.phase) * r.amp * 0.6;
         }
-
-        // Floating fireflies
         for (const f of fireflies) {
           f.mesh.position.set(
             f.bx + Math.cos(time * f.speed + f.phase) * f.rad,
             f.by + Math.sin(time * f.speed * 1.3 + f.phase) * 0.28,
             f.bz + Math.sin(time * f.speed * 0.9 + f.phase) * f.rad
           );
-          const sc = 0.65 + 0.55 * Math.sin(time * 3.2 + f.phase);
-          f.mesh.scale.setScalar(sc);
+          f.mesh.scale.setScalar(0.65 + 0.55 * Math.sin(time * 3.2 + f.phase));
         }
-
-        // Breathing lantern lights
         for (const ll of lanternLights) {
           ll.light.intensity = ll.base + Math.sin(time * 2.6 + ll.phase) * 0.32 + Math.sin(time * 6.3 + ll.phase) * 0.08;
         }
@@ -1983,306 +1881,279 @@
     }
 
     // =========================================================================
-    // 3. MAIN SCENE SETUP, LIGHTING, INTERACTIVE HOVER BOUNCE & INSPECT 3D
+    // 3. MAIN SCENE SETUP WITH GRACEFUL WEBGL FALLBACK
     // =========================================================================
     const canvas = document.getElementById('bg-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (err) {
+      canvas.style.background = 'radial-gradient(circle at 70% 35%, #113038 0%, #071116 70%)';
+      console.warn('WebGL unavailable, falling back to static gradient background.');
+    }
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x081217);
-    scene.fog = new THREE.FogExp2(0x09151b, 0.028);
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
-    const baseCamPos = new THREE.Vector3(0.72, 1.52, 1.55);
-    const baseLookAt = new THREE.Vector3(0.22, 0.88, 5.25);
-    camera.position.copy(baseCamPos);
-    camera.lookAt(baseLookAt);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x081217);
+      scene.fog = new THREE.FogExp2(0x09151b, 0.028);
 
-    // Atmospheric Moonlit Twilight Lighting
-    const hemiLight = new THREE.HemisphereLight(0x8ecae6, 0x162925, 0.72);
-    scene.add(hemiLight);
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+      const baseCamPos = new THREE.Vector3(0.72, 1.52, 1.55);
+      const baseLookAt = new THREE.Vector3(0.22, 0.88, 5.25);
+      camera.position.copy(baseCamPos);
+      camera.lookAt(baseLookAt);
 
-    const moonKey = new THREE.DirectionalLight(0xcbe8ff, 1.55);
-    moonKey.position.set(-6.5, 11.5, -3.5);
-    moonKey.castShadow = true;
-    moonKey.shadow.mapSize.set(1024, 1024);
-    moonKey.shadow.camera.near = 1;
-    moonKey.shadow.camera.far = 28;
-    moonKey.shadow.camera.left = -10;
-    moonKey.shadow.camera.right = 10;
-    moonKey.shadow.camera.top = 10;
-    moonKey.shadow.camera.bottom = -10;
-    moonKey.shadow.bias = -0.0008;
-    scene.add(moonKey);
+      const hemiLight = new THREE.HemisphereLight(0x8ecae6, 0x162925, 0.72);
+      scene.add(hemiLight);
 
-    const warmBounce = new THREE.DirectionalLight(0xffb86c, 0.62);
-    warmBounce.position.set(4.5, 3.2, 8.5);
-    scene.add(warmBounce);
+      const moonKey = new THREE.DirectionalLight(0xcbe8ff, 1.55);
+      moonKey.position.set(-6.5, 11.5, -3.5);
+      moonKey.castShadow = true;
+      moonKey.shadow.mapSize.set(1024, 1024);
+      moonKey.shadow.camera.near = 1;
+      moonKey.shadow.camera.far = 28;
+      moonKey.shadow.camera.left = -10;
+      moonKey.shadow.camera.right = 10;
+      moonKey.shadow.camera.top = 10;
+      moonKey.shadow.camera.bottom = -10;
+      moonKey.shadow.bias = -0.0008;
+      scene.add(moonKey);
 
-    // Build Diorama & Red Panda
-    const diorama = createShrinePondDiorama(THREE);
-    scene.add(diorama.root);
+      const warmBounce = new THREE.DirectionalLight(0xffb86c, 0.62);
+      warmBounce.position.set(4.5, 3.2, 8.5);
+      scene.add(warmBounce);
 
-    const redPanda = createRedPandaAsset(THREE);
-    const pandaPivot = new THREE.Group();
-    pandaPivot.position.set(-0.62, 0.0, 5.05);
-    pandaPivot.rotation.y = Math.PI - 0.34;
-    pandaPivot.scale.setScalar(1.55);
-    pandaPivot.add(redPanda.root);
-    scene.add(pandaPivot);
+      const diorama = createShrinePondDiorama(THREE);
+      scene.add(diorama.root);
 
-    // Invisible generous hit-sphere for smooth hover/click raycasting
-    const hitSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(0.62, 12, 12),
-      new THREE.MeshBasicMaterial({ visible: false })
-    );
-    hitSphere.position.set(0, 0.55, 0);
-    pandaPivot.add(hitSphere);
+      const redPanda = createRedPandaAsset(THREE);
+      const pandaPivot = new THREE.Group();
+      pandaPivot.position.set(-0.62, 0.0, 5.05);
+      pandaPivot.rotation.y = Math.PI - 0.34;
+      pandaPivot.scale.setScalar(1.55);
+      pandaPivot.add(redPanda.root);
+      scene.add(pandaPivot);
 
-    // Golden Voxel Burst Particles on Hover / Click
-    const burstParticles = [];
-    const burstGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
-    const burstMat = new THREE.MeshBasicMaterial({ color: 0xffd56b, transparent: true, opacity: 1 });
-    function spawnBoingBurst() {
-      for (let i = 0; i < 14; i++) {
-        const m = new THREE.Mesh(burstGeo, burstMat.clone());
-        const ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
-        const spd = 1.1 + Math.random() * 1.4;
-        m.position.set(-0.62 + Math.cos(ang) * 0.25, 0.15, 5.05 + Math.sin(ang) * 0.25);
-        scene.add(m);
-        burstParticles.push({
-          mesh: m,
-          vx: Math.cos(ang) * spd,
-          vy: 1.5 + Math.random() * 1.6,
-          vz: Math.sin(ang) * spd,
-          life: 0.75 + Math.random() * 0.3
+      const hitSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.62, 12, 12),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitSphere.position.set(0, 0.55, 0);
+      pandaPivot.add(hitSphere);
+
+      const burstParticles = [];
+      const burstGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
+      const burstMat = new THREE.MeshBasicMaterial({ color: 0xffd56b, transparent: true, opacity: 1 });
+      function spawnBoingBurst() {
+        for (let i = 0; i < 14; i++) {
+          const m = new THREE.Mesh(burstGeo, burstMat.clone());
+          const ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
+          const spd = 1.1 + Math.random() * 1.4;
+          m.position.set(-0.62 + Math.cos(ang) * 0.25, 0.15, 5.05 + Math.sin(ang) * 0.25);
+          scene.add(m);
+          burstParticles.push({ mesh: m, vx: Math.cos(ang) * spd, vy: 1.5 + Math.random() * 1.6, vz: Math.sin(ang) * spd, life: 0.75 + Math.random() * 0.3 });
+        }
+      }
+
+      class Spring2D {
+        constructor(k = 240, d = 11, val = 0) { this.k = k; this.d = d; this.val = val; this.vel = 0; }
+        step(target, dt) {
+          const acc = (target - this.val) * this.k - this.vel * this.d;
+          this.vel += acc * dt;
+          this.val += this.vel * dt;
+          return this.val;
+        }
+      }
+      const hoverSqY = new Spring2D(260, 11, 1.0);
+      const hoverSqXZ = new Spring2D(260, 11, 1.0);
+      const hoverLiftY = new Spring2D(220, 10, 0.0);
+      const hoverRotZ = new Spring2D(200, 10, 0.0);
+
+      function triggerBoingImpulse(strength = 1.0) {
+        hoverSqY.vel += 4.6 * strength;
+        hoverSqXZ.vel -= 3.2 * strength;
+        hoverLiftY.vel += 3.1 * strength;
+        hoverRotZ.vel += (Math.random() > 0.5 ? 1 : -1) * 1.9 * strength;
+        spawnBoingBurst();
+      }
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2(-99, -99);
+      let isPandaHovered = false, mouseParallaxX = 0, mouseParallaxY = 0;
+      const hoverPill = document.getElementById('panda-hover-pill');
+      const projVec = new THREE.Vector3();
+
+      let inspectMode = false, isDragging = false, dragStartX = 0, dragStartY = 0;
+      let orbitYaw = 0.14, orbitPitch = 0.22, orbitDist = 4.2;
+
+      window.addEventListener('pointermove', (e) => {
+        pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        mouseParallaxX = pointerNDC.x;
+        mouseParallaxY = pointerNDC.y;
+
+        if (inspectMode && isDragging) {
+          const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+          dragStartX = e.clientX; dragStartY = e.clientY;
+          orbitYaw -= dx * 0.0065;
+          orbitPitch = Math.max(0.06, Math.min(1.15, orbitPitch + dy * 0.0055));
+        }
+
+        raycaster.setFromCamera(pointerNDC, camera);
+        const nowHovered = raycaster.intersectObject(hitSphere, false).length > 0;
+        if (nowHovered && !isPandaHovered) triggerBoingImpulse(1.0);
+        isPandaHovered = nowHovered;
+        if (!inspectMode) document.body.style.cursor = isPandaHovered ? 'pointer' : '';
+      });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (inspectMode && !e.target.closest('button')) {
+          isDragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
+        }
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      const POSE_CYCLE = ['threat', 'idle', 'pounce', 'hop'];
+      window.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, #download-modal')) return;
+        if (isPandaHovered) {
+          const cur = redPanda.getCurrentPose();
+          const next = POSE_CYCLE[(POSE_CYCLE.indexOf(cur) + 1) % POSE_CYCLE.length];
+          applyPoseSelection(next);
+          triggerBoingImpulse(1.25);
+        }
+      });
+
+      function applyPoseSelection(pose) {
+        redPanda.setPose(pose);
+        document.querySelectorAll('.pose-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-pose') === pose;
+          btn.className = active
+            ? 'pose-btn px-2.5 py-1.5 rounded-xl bg-lantern/20 text-lantern border border-lantern/35 font-medium transition'
+            : 'pose-btn px-2.5 py-1.5 rounded-xl text-slate-300 hover:bg-white/[0.06] border border-transparent transition';
         });
       }
-    }
-
-    // 2nd-Order Spring-Damper for Red Panda Hover Bounce
-    class Spring2D {
-      constructor(k = 240, d = 11, val = 0) { this.k = k; this.d = d; this.val = val; this.vel = 0; }
-      step(target, dt) {
-        const acc = (target - this.val) * this.k - this.vel * this.d;
-        this.vel += acc * dt;
-        this.val += this.vel * dt;
-        return this.val;
-      }
-    }
-    const hoverSqY = new Spring2D(260, 11, 1.0);
-    const hoverSqXZ = new Spring2D(260, 11, 1.0);
-    const hoverLiftY = new Spring2D(220, 10, 0.0);
-    const hoverRotZ = new Spring2D(200, 10, 0.0);
-
-    function triggerBoingImpulse(strength = 1.0) {
-      hoverSqY.vel += 4.6 * strength;
-      hoverSqXZ.vel -= 3.2 * strength;
-      hoverLiftY.vel += 3.1 * strength;
-      hoverRotZ.vel += (Math.random() > 0.5 ? 1 : -1) * 1.9 * strength;
-      spawnBoingBurst();
-    }
-
-    // Raycaster & Pointer Tracking
-    const raycaster = new THREE.Raycaster();
-    const pointerNDC = new THREE.Vector2(-99, -99);
-    let isPandaHovered = false;
-    let mouseParallaxX = 0, mouseParallaxY = 0;
-    const hoverPill = document.getElementById('panda-hover-pill');
-    const projVec = new THREE.Vector3();
-
-    // Inspect 3D Orbit State
-    let inspectMode = false;
-    let isDragging = false;
-    let dragStartX = 0, dragStartY = 0;
-    let orbitYaw = 0.14, orbitPitch = 0.22, orbitDist = 4.2;
-
-    window.addEventListener('pointermove', (e) => {
-      pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
-      mouseParallaxX = pointerNDC.x;
-      mouseParallaxY = pointerNDC.y;
-
-      if (inspectMode && isDragging) {
-        const dx = e.clientX - dragStartX;
-        const dy = e.clientY - dragStartY;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        orbitYaw -= dx * 0.0065;
-        orbitPitch = Math.max(0.06, Math.min(1.15, orbitPitch + dy * 0.0055));
-      }
-
-      raycaster.setFromCamera(pointerNDC, camera);
-      const hits = raycaster.intersectObject(hitSphere, false);
-      const nowHovered = hits.length > 0;
-      if (nowHovered && !isPandaHovered) {
-        triggerBoingImpulse(1.0);
-      }
-      isPandaHovered = nowHovered;
-      if (!inspectMode) {
-        document.body.style.cursor = isPandaHovered ? 'pointer' : '';
-      }
-    });
-
-    window.addEventListener('pointerdown', (e) => {
-      if (inspectMode && !e.target.closest('button')) {
-        isDragging = true;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-      }
-    });
-    window.addEventListener('pointerup', () => { isDragging = false; });
-
-    // Click on Red Panda to cycle poses
-    const POSE_CYCLE = ['threat', 'idle', 'pounce', 'hop'];
-    window.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, #download-modal')) return;
-      if (isPandaHovered) {
-        const cur = redPanda.getCurrentPose();
-        const next = POSE_CYCLE[(POSE_CYCLE.indexOf(cur) + 1) % POSE_CYCLE.length];
-        applyPoseSelection(next);
-        triggerBoingImpulse(1.25);
-      }
-    });
-
-    // Stage Bar Pose Buttons
-    function applyPoseSelection(pose) {
-      redPanda.setPose(pose);
       document.querySelectorAll('.pose-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-pose') === pose;
-        btn.className = active
-          ? 'pose-btn px-2.5 py-1.5 rounded-xl bg-lantern/20 text-lantern border border-lantern/35 font-medium transition'
-          : 'pose-btn px-2.5 py-1.5 rounded-xl text-slate-300 hover:bg-white/[0.06] border border-transparent transition';
+        btn.addEventListener('click', () => {
+          applyPoseSelection(btn.getAttribute('data-pose'));
+          triggerBoingImpulse(0.95);
+        });
       });
-    }
-    document.querySelectorAll('.pose-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyPoseSelection(btn.getAttribute('data-pose'));
-        triggerBoingImpulse(0.95);
+
+      const inspectBtn = document.getElementById('inspect-toggle-btn');
+      const inspectLabel = document.getElementById('inspect-toggle-label');
+      const inspectHint = document.getElementById('inspect-hint');
+      inspectBtn.addEventListener('click', () => {
+        inspectMode = !inspectMode;
+        document.body.classList.toggle('inspect-mode', inspectMode);
+        inspectLabel.textContent = inspectMode ? 'แสดง UI กลับคืน' : 'Inspect 3D / ซ่อน UI';
+        inspectHint.classList.toggle('opacity-0', !inspectMode);
+        inspectHint.classList.toggle('opacity-100', inspectMode);
       });
-    });
 
-    // Inspect 3D Toggle
-    const inspectBtn = document.getElementById('inspect-toggle-btn');
-    const inspectLabel = document.getElementById('inspect-toggle-label');
-    const inspectHint = document.getElementById('inspect-hint');
-    inspectBtn.addEventListener('click', () => {
-      inspectMode = !inspectMode;
-      document.body.classList.toggle('inspect-mode', inspectMode);
-      inspectLabel.textContent = inspectMode ? 'แสดง UI กลับคืน' : 'Inspect 3D / ซ่อน UI';
-      inspectHint.classList.toggle('opacity-0', !inspectMode);
-      inspectHint.classList.toggle('opacity-100', inspectMode);
-    });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
 
-    // Resize Handling
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      const clock = new THREE.Clock();
+      const targetCamPos = new THREE.Vector3();
+      const targetLookAt = new THREE.Vector3();
+      const curLookAt = baseLookAt.clone();
+      let rafId = 0;
 
-    // Main 60fps Animation Loop
-    const clock = new THREE.Clock();
-    const targetCamPos = new THREE.Vector3();
-    const targetLookAt = new THREE.Vector3();
-    const curLookAt = baseLookAt.clone();
+      function animate() {
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
 
-    function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.elapsedTime;
+        diorama.update(dt);
+        redPanda.update(dt, { paused: false, timeScale: 1.0 });
 
-      diorama.update(dt);
-      redPanda.update(dt, { paused: false, timeScale: 1.0 });
+        const microBob = isPandaHovered ? Math.sin(t * 7.5) * 0.035 : 0;
+        const sy = hoverSqY.step(1.0 + (isPandaHovered ? 0.04 : 0), dt);
+        const sxz = hoverSqXZ.step(1.0 - (isPandaHovered ? 0.02 : 0), dt);
+        const ly = hoverLiftY.step(isPandaHovered ? 0.06 + microBob : 0, dt);
+        const rz = hoverRotZ.step(0, dt);
 
-      // Apply hover bounce spring physics
-      const microBob = isPandaHovered ? Math.sin(t * 7.5) * 0.035 : 0;
-      const sy = hoverSqY.step(1.0 + (isPandaHovered ? 0.04 : 0), dt);
-      const sxz = hoverSqXZ.step(1.0 - (isPandaHovered ? 0.02 : 0), dt);
-      const ly = hoverLiftY.step(isPandaHovered ? 0.06 + microBob : 0, dt);
-      const rz = hoverRotZ.step(0, dt);
+        pandaPivot.position.y = Math.max(0, ly);
+        pandaPivot.scale.set(1.55 * sxz, 1.55 * sy, 1.55 * sxz);
+        pandaPivot.rotation.z = rz;
 
-      pandaPivot.position.y = Math.max(0, ly);
-      pandaPivot.scale.set(1.55 * sxz, 1.55 * sy, 1.55 * sxz);
-      pandaPivot.rotation.z = rz;
-
-      // Update burst particles
-      for (let i = burstParticles.length - 1; i >= 0; i--) {
-        const bp = burstParticles[i];
-        bp.life -= dt;
-        if (bp.life <= 0) {
-          scene.remove(bp.mesh);
-          bp.mesh.material.dispose();
-          burstParticles.splice(i, 1);
-          continue;
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const bp = burstParticles[i];
+          bp.life -= dt;
+          if (bp.life <= 0) {
+            scene.remove(bp.mesh);
+            bp.mesh.material.dispose();
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          bp.vy -= 4.8 * dt;
+          bp.mesh.position.x += bp.vx * dt;
+          bp.mesh.position.y += bp.vy * dt;
+          bp.mesh.position.z += bp.vz * dt;
+          bp.mesh.rotation.x += 5 * dt;
+          bp.mesh.rotation.y += 4 * dt;
+          bp.mesh.material.opacity = Math.min(1, bp.life * 1.4);
         }
-        bp.vy -= 4.8 * dt;
-        bp.mesh.position.x += bp.vx * dt;
-        bp.mesh.position.y += bp.vy * dt;
-        bp.mesh.position.z += bp.vz * dt;
-        bp.mesh.rotation.x += 5 * dt;
-        bp.mesh.rotation.y += 4 * dt;
-        bp.mesh.material.opacity = Math.min(1, bp.life * 1.4);
+
+        if (inspectMode) {
+          const focus = new THREE.Vector3(0, 0.85, 5.4);
+          targetCamPos.set(
+            focus.x + Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
+            focus.y + Math.sin(orbitPitch) * orbitDist,
+            focus.z - Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist
+          );
+          targetLookAt.copy(focus);
+        } else {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          targetCamPos.set(
+            baseCamPos.x + Math.sin(scrollRatio * Math.PI * 1.15) * 0.95 + mouseParallaxX * 0.24,
+            baseCamPos.y + scrollRatio * 0.85 + mouseParallaxY * 0.14,
+            baseCamPos.z - scrollRatio * 1.35
+          );
+          targetLookAt.set(
+            baseLookAt.x - scrollRatio * 0.45 + mouseParallaxX * 0.1,
+            baseLookAt.y - scrollRatio * 0.12,
+            baseLookAt.z
+          );
+        }
+
+        camera.position.lerp(targetCamPos, 1 - Math.exp(-5.5 * dt));
+        curLookAt.lerp(targetLookAt, 1 - Math.exp(-6.0 * dt));
+        camera.lookAt(curLookAt);
+
+        if (isPandaHovered) {
+          projVec.set(-0.62, 1.55, 5.05).project(camera);
+          hoverPill.style.left = `${(projVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+          hoverPill.style.top = `${(-projVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+          hoverPill.classList.remove('opacity-0');
+          hoverPill.classList.add('opacity-100');
+        } else {
+          hoverPill.classList.add('opacity-0');
+          hoverPill.classList.remove('opacity-100');
+        }
+
+        renderer.render(scene, camera);
       }
 
-      // Camera motion: Inspect 3D orbit vs Scroll + Mouse Parallax
-      if (inspectMode) {
-        const focus = new THREE.Vector3(0, 0.85, 5.4);
-        targetCamPos.set(
-          focus.x + Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
-          focus.y + Math.sin(orbitPitch) * orbitDist,
-          focus.z - Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist
-        );
-        targetLookAt.copy(focus);
-      } else {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        const swayX = Math.sin(scrollRatio * Math.PI * 1.15) * 0.95;
-        const elevY = scrollRatio * 0.85;
-        const driftZ = -scrollRatio * 1.35;
-
-        targetCamPos.set(
-          baseCamPos.x + swayX + mouseParallaxX * 0.24,
-          baseCamPos.y + elevY + mouseParallaxY * 0.14,
-          baseCamPos.z + driftZ
-        );
-        targetLookAt.set(
-          baseLookAt.x - scrollRatio * 0.45 + mouseParallaxX * 0.1,
-          baseLookAt.y - scrollRatio * 0.12,
-          baseLookAt.z
-        );
-      }
-
-      camera.position.lerp(targetCamPos, 1 - Math.exp(-5.5 * dt));
-      curLookAt.lerp(targetLookAt, 1 - Math.exp(-6.0 * dt));
-      camera.lookAt(curLookAt);
-
-      // Project floating hover pill above Red Panda
-      if (isPandaHovered) {
-        projVec.set(-0.62, 1.55, 5.05).project(camera);
-        const px = (projVec.x * 0.5 + 0.5) * window.innerWidth;
-        const py = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
-        hoverPill.style.left = `${px}px`;
-        hoverPill.style.top = `${py}px`;
-        hoverPill.classList.remove('opacity-0');
-        hoverPill.classList.add('opacity-100');
-      } else {
-        hoverPill.classList.add('opacity-0');
-        hoverPill.classList.remove('opacity-100');
-      }
-
-      renderer.render(scene, camera);
-    }
-
-    window.addEventListener('load', () => {
       animate();
-    });
+
+      window.addEventListener('beforeunload', () => {
+        cancelAnimationFrame(rafId);
+        renderer.dispose();
+      });
+    }
   </script>
 </body>
 </html>
